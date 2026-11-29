@@ -1,5 +1,13 @@
 # Changelog
 
+## 13.0.30-3
+
+* Bump internal `mariadb` image to `12.3.4-noble` (was `12.3.3-noble`), a
+  maintenance release of the 12.3 long-term series with security and
+  InnoDB fixes. Upgrading is recommended. No configuration changes. Only
+  installations with `seafile.database.mode: internal` are affected: their
+  MariaDB pod restarts once on its existing data.
+
 ## 13.0.30-2
 
 * Bump internal `elasticsearch` image to `8.19.26` (was `8.19.25`). Upstream
