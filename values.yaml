@@ -63,6 +63,10 @@ seafile:
       dialTimeout: "30s"
 
   # Persistent storage
+  # Cluster mode mounts this volume from every frontend pod. On NFS, mount the
+  # share with lookupcache=positive (PV spec.mountOptions or the StorageClass),
+  # otherwise a frontend that probed a not-yet-written fs object keeps ENOENT
+  # for up to 60 s and uploads fail with HTTP 446. See README, Cluster Mode.
   persistence:
     enabled: true
     storageClassName: ""
