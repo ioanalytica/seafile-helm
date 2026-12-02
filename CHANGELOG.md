@@ -1,5 +1,28 @@
 # Changelog
 
+## 13.0.31-1
+
+* **Upgrade to Seafile 13.0.31, a security release.** `appVersion` bumped to
+  `13.0.31`, which drives the `seafileltd/seafile-mc` /
+  `seafileltd/seafile-pro-mc` image tag. Upstream has not published release
+  notes yet. The source changes in Seahub close an SQL injection through
+  repository tokens, unauthenticated OCM endpoints and a server-side request
+  forgery in the OCM views, add the missing owner check on upload links and
+  fix a cross-site scripting issue in legacy wikis. The legacy "save shared
+  link" function is removed. The file server is rebuilt with updated Go
+  packages. Upgrading is recommended. No configuration or schema changes.
+* Bump internal `seafile-md-server` image to `13.0.31` (was `13.0.28`) and
+  internal `notification-server` image to `13.0.31` (was `13.0.29`), the
+  builds upstream published with Seafile 13.0.31. Upstream has not published
+  release notes for either.
+* Bump internal `sdoc-server` image to `2.0.15` (was `2.0.14`). Upstream
+  removed the HTTP rate limit it introduced in 2.0.13, together with the
+  `TRUST_PROXY` setting.
+* **Removed `seafile.seadoc.internal.trustProxy`.** The chart no longer
+  passes `TRUST_PROXY` to the internal SeaDoc server, which ignores it as
+  of 2.0.15. A value that still sets the option has no effect and can be
+  deleted.
+
 ## 13.0.30-3
 
 * Bump internal `mariadb` image to `12.3.4-noble` (was `12.3.3-noble`), a
