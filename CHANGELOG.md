@@ -1,5 +1,17 @@
 # Changelog
 
+## Unreleased
+
+* Document that the shared volume of a cluster-mode deployment on NFS must be
+  mounted with `lookupcache=positive`. Without it, a sync upload whose
+  `check-fs` and `recv-fs` requests land on frontend pods on different nodes
+  fails with HTTP 446 on `update-branch` (`Failed to read dir`, `Failed to
+  diff base and remote head` in the frontend log) until the first node's NFS
+  directory attribute cache expires, up to 60 s. The desktop client retries
+  and recovers by itself. README (Cluster Mode requirements and
+  Troubleshooting) and a comment in `values.yaml`; no chart changes, the
+  chart does not create the volume.
+
 ## 13.0.32-1
 
 * Upgrade to Seafile 13.0.32. `appVersion` bumped to `13.0.32`, which
