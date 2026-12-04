@@ -1,5 +1,18 @@
 # Changelog
 
+## 13.0.32-1
+
+* Upgrade to Seafile 13.0.32. `appVersion` bumped to `13.0.32`, which
+  drives the `seafileltd/seafile-mc` / `seafileltd/seafile-pro-mc` image
+  tag. A rebuild of the images without source changes: Seahub, the file
+  server and seafevents are identical to 13.0.31. The images carry the
+  current Ubuntu package updates and upgrade `cryptography` and `pyOpenSSL`
+  after the pinned Python packages, removing the stale metadata of the
+  older versions that vulnerability scanners reported. Upgrading is
+  recommended. No configuration or schema changes. The internal
+  `seafile-md-server` and `notification-server` images stay at `13.0.31`;
+  upstream published no 13.0.32 builds of them.
+
 ## 13.0.31-1
 
 * **Upgrade to Seafile 13.0.31, a security release.** `appVersion` bumped to
