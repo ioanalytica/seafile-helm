@@ -4,11 +4,13 @@
 # keys are ignored silently, so a setting at the wrong nesting level looks
 # exactly like a working one.
 #
-# NB: CodeRabbit reads this file from the HEAD branch of a pull request — the
-# branch under review — not from the base branch. Keeping it on main is what
-# makes branches cut from main inherit it; a branch that already existed
-# before this file has to pick it up, or CodeRabbit falls back to the settings
-# in the CodeRabbit UI and only comments.
+# NB: for a pull request from a branch of this repository, CodeRabbit reads this
+# file from the HEAD branch — the branch under review — not from the base
+# branch. Keeping it on main is what makes branches cut from main inherit it; a
+# branch that already existed before this file has to pick it up, or CodeRabbit
+# falls back to the settings in the CodeRabbit UI and only comments. A pull
+# request from a fork is reviewed with the base branch's configuration, so it
+# gets the verdict only once this file is on main (or through the UI setting).
 #
 # The file is a dot file, and .gitignore ignores those: the exception
 # `!.coderabbit.yaml` there keeps it tracked.
