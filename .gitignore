@@ -4,5 +4,6 @@
 !.gitlab-ci.*
 !.dockerignore
 !.github
+!.coderabbit.yaml
 *.tgz
 examples/bootstrap
