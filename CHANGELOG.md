@@ -1,7 +1,15 @@
 # Changelog
 
-## Unreleased
+## 13.0.32-2
 
+* Bump internal `dragonfly` image to `v2.2.1` (was `v2.1.0`). 2.2.0
+  hardens the enforcement of ACLs and the parsing of requests and dumps;
+  2.2.1 fixes the ordering of queued transactions and a fault of the cache
+  mode that could make keys unreachable, and its image carries the fixed
+  glibc packages of Ubuntu 22.04 (CVE-2026-136270). The flags passed by the
+  chart are unchanged. Upgrading is recommended. Only installations with
+  `seafile.cache.mode: internal` are affected: their Dragonfly pod restarts
+  once.
 * Document that the shared volume of a cluster-mode deployment on NFS must be
   mounted with `lookupcache=positive`. Without it, a sync upload whose
   `check-fs` and `recv-fs` requests land on frontend pods on different nodes
