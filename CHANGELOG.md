@@ -1,5 +1,15 @@
 # Changelog
 
+## 13.0.32-3
+
+* Bump internal `elasticsearch` image to `8.19.27` (was `8.19.26`), a
+  bug-fix release of the 8.19 series: among others, cluster coordination
+  now detects a re-election without a no-master state, the engine releases
+  its resources when its construction fails, and the Guava dependency is
+  updated. The settings passed by the chart are unchanged. Only
+  installations with the internal Elasticsearch are affected: their
+  Elasticsearch pod restarts once.
+
 ## 13.0.32-2
 
 * Bump internal `dragonfly` image to `v2.2.1` (was `v2.1.0`). 2.2.0
