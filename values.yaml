@@ -342,7 +342,7 @@ seafile:
     username: ""            # optional
     password: ""            # secret - use existingSecret for production (key: ES_PASSWORD)
     internal:
-      image: "elasticsearch:8.19.26"
+      image: "elasticsearch:8.19.27"
       javaOpts: "-Xms512m -Xmx512m"
       storageSize: "5Gi"
       storageClassName: ""
