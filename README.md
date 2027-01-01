@@ -196,7 +196,7 @@ spec:
   chart:
     spec:
       chart: seafile
-      version: "13.0.32-3"
+      version: "13.0.32-4"
       sourceRef:
         kind: HelmRepository
         name: ioanalytica-public

@@ -1,5 +1,16 @@
 # Changelog
 
+## 13.0.32-4
+
+* Bump internal `dragonfly` image to `v2.2.3` (was `v2.2.1`), a patch
+  release with three security fixes: `HRANDFIELD`, `ZRANDMEMBER` and
+  `SRANDMEMBER` bound a negative count, JSON commands with a recursive path
+  change nested matches safely, and line breaks in error replies are
+  replaced with spaces. The flags passed by the chart are unchanged.
+  Upgrading is recommended. Only installations with
+  `seafile.cache.mode: internal` are affected: their Dragonfly pod restarts
+  once.
+
 ## 13.0.32-3
 
 * Bump internal `elasticsearch` image to `8.19.27` (was `8.19.26`), a
